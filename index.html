@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mango Desk: AI receptionist and business manager</title>
+  <meta name="description" content="Mango Desk is an international AI receptionist and business manager for trades and service businesses. Aimee answers, books, chases invoices, and files receipts.">
+  <meta name="theme-color" content="#EE6A1A">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/mango-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+        <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Mango Desk home">
+        <img class="brand-logo" src="./assets/brand/mango-logo.svg" alt="Mango Desk logo" width="32" height="32">
+        <span class="brand-name">mango desk</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="./features/">Features</a>
+        <a href="./tradies/">Tradies</a>
+        <a href="./customers/">Customers</a>
+        <a href="./pricing/">Pricing</a>
+        <a href="./guides/">Guides</a>
+        <a href="./booked-solid/">Booked Solid</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-signin" href="./signin/">Sign in</a>
+        <a class="btn-header" href="./sign-up/">Start free trial</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="./features/">Features</a>
+        <a href="./tradies/">Tradies</a>
+        <a href="./business/">Business</a>
+        <a href="./customers/">Customers</a>
+        <a href="./pricing/">Pricing</a>
+        <a href="./guides/">Guides</a>
+        <a href="./booked-solid/">Booked Solid</a>
+        <a href="./assistant/pub_mango_receptionist_marketing_v3/">Try Aimee</a>
+        <a href="./korea/">Korea</a>
+        <a href="./signin/">Sign in</a>
+        <a class="btn-primary mobile-cta" href="./sign-up/">Start free trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-photo" src="./assets/images/hero-tradie-futuristic.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">Meet Aimee. Get your evenings back.</h1>
+          <p class="hero-subtitle">Aimee is the AI receptionist and business manager you can afford. She answers your phone, books real jobs, chases invoices, and files receipts.</p>
+          <div class="hero-action">
+            <a class="btn-primary" href="./sign-up/">Start free trial</a>
+          </div>
+        </div>
+
+        <div class="call-dock" id="sample-call" aria-label="Sample call with Aimee">
+          <audio id="call-audio" preload="metadata">
+            <source src="./assets/audio/call.mp3" type="audio/mpeg">
+            <source src="./assets/audio/call.m4a" type="audio/mp4">
+            <track kind="captions" src="./assets/audio/call.vtt" srclang="en" label="English">
+          </audio>
+
+          <div class="dock-top">
+            <div class="dock-controls">
+              <button type="button" class="play-btn" id="call-play-btn" aria-pressed="false" aria-label="Play sample call">
+                <svg class="icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor"/>
+                </svg>
+                <svg class="icon-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" hidden>
+                  <rect x="3.5" y="2.5" width="3.2" height="11" rx="1" fill="currentColor"/>
+                  <rect x="9.3" y="2.5" width="3.2" height="11" rx="1" fill="currentColor"/>
+                </svg>
+                <span id="call-play-label">Play sample call</span>
+              </button>
+
+              <button type="button" class="mute-btn" id="call-mute-btn" aria-pressed="false" aria-label="Mute audio">Mute</button>
+            </div>
+
+            <div class="dock-scrubber">
+              <div class="waveform" id="call-waveform" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <input type="range" class="seek-range" id="call-seek" min="0" max="118" step="0.1" value="0" aria-label="Seek sample call">
+            </div>
+
+            <span class="call-time tabular" id="call-timer">0:00 / 1:58</span>
+          </div>
+
+          <div class="dock-live-caption" aria-live="polite">
+            <span class="caption-speaker" id="live-speaker">Caller</span>
+            <p class="caption-text" id="live-caption">Hey, good morning. Do you guys do plumbing, domestic residential plumbing and toilet work?</p>
+          </div>
+
+          <details class="transcript-drawer">
+            <summary>Read full transcript (from ring to booked)</summary>
+            <ol class="transcript-list" id="call-transcript">
+              <li data-start="0.03" data-end="6.72"><button type="button" class="turn-btn"><span class="turn-time tabular">0:00</span><span class="turn-who">Caller</span><span class="turn-line">Hey, good morning. Do you guys do plumbing, domestic residential plumbing and toilet work?</span></button></li>
+              <li data-start="6.72" data-end="14.64"><button type="button" class="turn-btn"><span class="turn-time tabular">0:06</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Thanks for calling Copperline Plumbing and Electrical. Yes, we do residential plumbing, including toilets. What's happening?</span></button></li>
+              <li data-start="14.64" data-end="22.32"><button type="button" class="turn-btn"><span class="turn-time tabular">0:14</span><span class="turn-who">Caller</span><span class="turn-line">I have a leaky toilet and it's kind of dripping, it passed into the sub floor and I'm concerned.</span></button></li>
+              <li data-start="22.32" data-end="26.53"><button type="button" class="turn-btn"><span class="turn-time tabular">0:22</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">That sounds concerning. Is it still dripping right now?</span></button></li>
+              <li data-start="26.79" data-end="28.71"><button type="button" class="turn-btn"><span class="turn-time tabular">0:26</span><span class="turn-who">Caller</span><span class="turn-line">Yeah, I don't know what to do.</span></button></li>
+              <li data-start="28.71" data-end="35.92"><button type="button" class="turn-btn"><span class="turn-time tabular">0:28</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">If it's safe, please turn off the shutoff valve behind the toilet. It's usually just by the base. Can you reach that without any risk?</span></button></li>
+              <li data-start="35.92" data-end="39.28"><button type="button" class="turn-btn"><span class="turn-time tabular">0:35</span><span class="turn-who">Caller</span><span class="turn-line">Okay, hang on. Got it. Yeah, I've turned it off.</span></button></li>
+              <li data-start="39.28" data-end="43.28"><button type="button" class="turn-btn"><span class="turn-time tabular">0:39</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Glad that's off. When would you like someone to come out?</span></button></li>
+              <li data-start="43.28" data-end="45.52"><button type="button" class="turn-btn"><span class="turn-time tabular">0:43</span><span class="turn-who">Caller</span><span class="turn-line">As soon as you can.</span></button></li>
+              <li data-start="45.52" data-end="53.33"><button type="button" class="turn-btn"><span class="turn-time tabular">0:45</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Checking. Bob can come tomorrow at 10. Would that work for you?</span></button></li>
+              <li data-start="53.59" data-end="63.44"><button type="button" class="turn-btn"><span class="turn-time tabular">0:53</span><span class="turn-who">Caller</span><span class="turn-line">That's a bit far away. It's kind of urgent and I'm just concerned that it's leaking into the floor and I don't want any more damage. Can you get somebody sooner than that?</span></button></li>
+              <li data-start="63.44" data-end="80.37"><button type="button" class="turn-btn"><span class="turn-time tabular">1:03</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Checking earlier options now. I understand. I can move Bob's schedule around and get him out this afternoon at 2. There's a 150 urgent call-out fee, separate from repair costs. He'll assess the leak and give you a quote before starting. Would that suit you?</span></button></li>
+              <li data-start="80.63" data-end="84.08"><button type="button" class="turn-btn"><span class="turn-time tabular">1:20</span><span class="turn-who">Caller</span><span class="turn-line">Yeah, sure. Let's go with that. Thanks.</span></button></li>
+              <li data-start="84.08" data-end="91.76"><button type="button" class="turn-btn"><span class="turn-time tabular">1:24</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Can I get the full street address? And just to confirm, is the best number to reach you 555-555-5555?</span></button></li>
+              <li data-start="91.76" data-end="96.64"><button type="button" class="turn-btn"><span class="turn-time tabular">1:31</span><span class="turn-who">Caller</span><span class="turn-line">Yeah, so my address is 123 Wickham Street in Harris Park.</span></button></li>
+              <li data-start="96.64" data-end="112.24"><button type="button" class="turn-btn"><span class="turn-time tabular">1:36</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Thanks. I've got 123 Wickham Street, Harris Park and that number. Bob's booked for 2 this afternoon. Urgent call-out fee 150 and he'll quote before starting. Anything else before we lock it in?</span></button></li>
+              <li data-start="112.24" data-end="112.55"><button type="button" class="turn-btn"><span class="turn-time tabular">1:52</span><span class="turn-who">Caller</span><span class="turn-line">No.</span></button></li>
+              <li data-start="112.55" data-end="117.33"><button type="button" class="turn-btn"><span class="turn-time tabular">1:52</span><span class="turn-who is-aimee">Aimee</span><span class="turn-line">Great. Thanks. I look forward to seeing you. We'll see you at 2.</span></button></li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="week-section" id="manager" aria-labelledby="week-title">
+      <div class="container week-grid">
+        <div class="week-left">
+          <h2 id="week-title">You never signed up to be a part-time bookkeeper. Neither did your partner.</h2>
+          <p>You are good at what you do. That is why people call you. Nobody told you that you had to chase invoices, file receipts, and follow up quotes after dark.</p>
+          <p>You have thought about hiring someone, but could not justify the wage. Hand it to Aimee instead. She takes it off you one piece at a time.</p>
+
+          <div class="week-contrast">
+            <div class="contrast-col">
+              <h3>With customers 7am to 5pm, admin till 10pm</h3>
+              <ul>
+                <li>The Wilson quote, still not sent</li>
+                <li>Invoice 1042, three weeks overdue</li>
+                <li>A glovebox of paper receipts</li>
+                <li>Bank statements waiting to match</li>
+                <li>Three missed calls and reviews you meant to ask for</li>
+              </ul>
+            </div>
+            <div class="contrast-col">
+              <h3>What Aimee owns from today</h3>
+              <ul>
+                <li>Chases unpaid invoices and follows up quiet quotes</li>
+                <li>Files every receipt and matches bank and card statements</li>
+                <li>Asks happy customers for the Google review</li>
+                <li>Tells your crew where to go with zero per-person fees</li>
+                <li>Answers your phone day and night on Max and Crew</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="week-visual">
+          <figure class="craft-frame">
+            <img src="./assets/images/on-site-craft.jpg" alt="Tradesperson focused on precision copper plumbing work on site" width="800" height="1067" loading="lazy">
+          </figure>
+          <dl class="brief-facts">
+            <div>
+              <dt>Hours</dt>
+              <dd>Nights and weekends included</dd>
+            </div>
+            <div>
+              <dt>Starts</dt>
+              <dd>Today</dd>
+            </div>
+            <div>
+              <dt>Final say</dt>
+              <dd>Always yours</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="handover-section" id="handover" aria-labelledby="handover-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="handover-title">Your admin off your plate in 30 days.</h2>
+          <p>No setup project and no manual. You brief Aimee the way you would brief a new hire, and she follows your prices, your hours, and your rules. Every day she emails you a summary of calls handled, bookings, follow-ups due, and invoices outstanding.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-step">
+            <span class="step-when">Day 1</span>
+            <h3>A short chat</h3>
+            <p>Aimee asks about your services, prices, and rules. Ten minutes, in plain words.</p>
+          </li>
+          <li class="timeline-step">
+            <span class="step-when">Week 1</span>
+            <h3>Hand over phone and paperwork</h3>
+            <p>Forward missed calls from your existing number. Email her your receipts and statements.</p>
+          </li>
+          <li class="timeline-step">
+            <span class="step-when">Week 2</span>
+            <h3>She starts chasing</h3>
+            <p>Quotes followed up, invoices chased, receipts filed. You approve what matters.</p>
+          </li>
+          <li class="timeline-step">
+            <span class="step-when">Day 30</span>
+            <h3>Review how it is going</h3>
+            <p>Read her daily summaries and full transcripts, and adjust her rules if anything is off.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="workbench-section" id="workflows" aria-labelledby="workbench-title">
+      <div class="container">
+        <div class="workbench-head">
+          <div class="section-header">
+            <h2 id="workbench-title">You did not start a business to chase money. Let Aimee do it.</h2>
+            <p>Call her, email her, or message her the way you would a business manager. Nothing goes out with a price you have not approved.</p>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="Mango Business Manager workflows">
+            <button type="button" role="tab" id="tab-quote" aria-selected="true" aria-controls="panel-quote" class="segment">Quotes</button>
+            <button type="button" role="tab" id="tab-followups" aria-selected="false" aria-controls="panel-followups" class="segment">Follow-ups</button>
+            <button type="button" role="tab" id="tab-receipts" aria-selected="false" aria-controls="panel-receipts" class="segment">Receipts</button>
+            <button type="button" role="tab" id="tab-crew" aria-selected="false" aria-controls="panel-crew" class="segment">Crew</button>
+          </div>
+        </div>
+
+        <div class="workbench-stage">
+          <div class="stage-panel" id="panel-quote" role="tabpanel" aria-labelledby="tab-quote">
+            <div class="stage-main">
+              <div class="panel-top-row">
+                <h3>Draft quote for Sarah M. (Vanity and taps)</h3>
+                <span class="state-readout tabular" id="quote-status-text">Waiting for Mike's approval</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Line item</th>
+                    <th scope="col">Rate card source</th>
+                    <th scope="col" class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Remove old vanity</td>
+                    <td>Your rate card</td>
+                    <td class="num tabular">$180</td>
+                  </tr>
+                  <tr>
+                    <td>Install new vanity</td>
+                    <td>Your rate card</td>
+                    <td class="num tabular">$420</td>
+                  </tr>
+                  <tr>
+                    <td>Taps and connections</td>
+                    <td>Your rate card</td>
+                    <td class="num tabular">$260</td>
+                  </tr>
+                  <tr class="flagged-row" id="materials-row">
+                    <td>Materials allowance</td>
+                    <td id="materials-source">Flagged: not on your rate card</td>
+                    <td class="num tabular">$240</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="approval-bar">
+                <label class="switch-control">
+                  <input type="checkbox" id="approve-quote-toggle">
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span class="switch-label">Set materials to $240 and approve quote for Sarah</span>
+                </label>
+              </div>
+            </div>
+
+            <aside class="stage-ledger">
+              <h3>Quoted, signed, and filed</h3>
+              <dl class="ledger-list">
+                <div>
+                  <dt>Photos collected</dt>
+                  <dd>Aimee asked Sarah for bathroom photos before drafting</dd>
+                </div>
+                <div>
+                  <dt>Approval status</dt>
+                  <dd id="quote-sign-step">Held in draft until Mike approves</dd>
+                </div>
+                <div>
+                  <dt>Deposit tracked</dt>
+                  <dd class="tabular">$300 bank transfer, awaiting confirmation</dd>
+                </div>
+              </dl>
+              <p class="ledger-note">Every line is priced from your numbers. Anything missing is flagged, never guessed.</p>
+            </aside>
+          </div>
+
+          <div class="stage-panel" id="panel-followups" role="tabpanel" aria-labelledby="tab-followups" hidden>
+            <div class="stage-main">
+              <div class="panel-top-row">
+                <h3>Four messages to Jess. You wrote none of them.</h3>
+                <span class="state-readout">Opt-outs and quiet hours respected</span>
+              </div>
+              <ol class="sequence-log">
+                <li>
+                  <span class="seq-when">Two days after quote</span>
+                  <p>Just checking you got the quote for the deck repair. If you would like to go ahead, Mike has Thursday free. Jess replies: Thursday works.</p>
+                </li>
+                <li>
+                  <span class="seq-when">Job done, invoice due</span>
+                  <p>Polite reminder in your name for invoice 1042 ($640) with a direct link to pay. Marked paid.</p>
+                </li>
+                <li>
+                  <span class="seq-when">After payment clears</span>
+                  <p>One Google review ask. Jess posts five stars: "Turned up on time and left the place spotless."</p>
+                </li>
+                <li>
+                  <span class="seq-when">One week later</span>
+                  <p>One personal referral ask. New enquiry arrives: "Jess gave me your number. Are you free next week?"</p>
+                </li>
+              </ol>
+            </div>
+
+            <aside class="stage-ledger">
+              <h3>The follow-ups you rarely remember</h3>
+              <dl class="ledger-list">
+                <div>
+                  <dt>Quiet quote</dt>
+                  <dd>One polite nudge after 2 days</dd>
+                </div>
+                <div>
+                  <dt>Late invoice</dt>
+                  <dd class="tabular">Invoice 1042 ($640) paid via Stripe or Square</dd>
+                </div>
+                <div>
+                  <dt>Review and referral</dt>
+                  <dd>Stopped the moment they should be</dd>
+                </div>
+              </dl>
+              <p class="ledger-note">You can read every message before it goes out in your business name.</p>
+            </aside>
+          </div>
+
+          <div class="stage-panel" id="panel-receipts" role="tabpanel" aria-labelledby="tab-receipts" hidden>
+            <div class="stage-main">
+              <div class="panel-top-row">
+                <h3>Email her the shoebox (receipts-week-41.zip)</h3>
+                <span class="state-readout tabular">23 receipts read</span>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Supplier</th>
+                    <th scope="col">Matching and verification</th>
+                    <th scope="col" class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Hardware Depot</td>
+                    <td>Wilson bathroom, materials, tax $22.73, matched</td>
+                    <td class="num tabular">$250.00</td>
+                  </tr>
+                  <tr>
+                    <td>Total Tools</td>
+                    <td>Receipt 9 duplicate of receipt 4, merged automatically</td>
+                    <td class="num tabular">$105.00</td>
+                  </tr>
+                  <tr class="flagged-row">
+                    <td>Receipt 17</td>
+                    <td>Supplier says $100, statement shows $200, flagged for you</td>
+                    <td class="num tabular">$200.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <aside class="stage-ledger">
+              <h3>Sent to your accountant, tax-coded</h3>
+              <dl class="ledger-list">
+                <div>
+                  <dt>Bank statement match</dt>
+                  <dd class="tabular">21 of 23 matched with strong evidence</dd>
+                </div>
+                <div>
+                  <dt>Cleanup</dt>
+                  <dd class="tabular">1 duplicate merged, 1 mismatch flagged</dd>
+                </div>
+                <div>
+                  <dt>Exports</dt>
+                  <dd>Xero, MYOB, QuickBooks, CSV, or PDF</dd>
+                </div>
+              </dl>
+              <p class="ledger-note">Forward them, snap them, or send the whole week at once.</p>
+            </aside>
+          </div>
+
+          <div class="stage-panel" id="panel-crew" role="tabpanel" aria-labelledby="tab-crew" hidden>
+            <div class="stage-main">
+              <div class="panel-top-row">
+                <h3>Project room: Wilson bathroom renovation</h3>
+                <span class="state-readout">Mike, Luke (Electrician), and Jess (Client)</span>
+              </div>
+              <ol class="sequence-log">
+                <li>
+                  <span class="seq-when">Shared job room</span>
+                  <p>Mike attaches bathroom-plan.pdf for Monday strip-out. Luke confirms Tuesday 8am rough-in. Client sees the same dates and files.</p>
+                </li>
+                <li>
+                  <span class="seq-when">Tuesday 4:40 PM timesheet</span>
+                  <p>Luke logs 7.5 hours on site. Aimee reports 22 hours week to date to Mike's phone so nobody reconstructs hours on Friday.</p>
+                </li>
+                <li>
+                  <span class="seq-when">Site receipt reimbursement</span>
+                  <p>Luke snaps a $105.00 Total Tools receipt for cable and clips. One-tap approval tracks it against the Wilson job on the record.</p>
+                </li>
+                <li>
+                  <span class="seq-when">Job closed and filed</span>
+                  <p>Luke's $3,850.00 electrical rough-in invoice is paid and filed against the project while Aimee requests Jess's review.</p>
+                </li>
+              </ol>
+            </div>
+
+            <aside class="stage-ledger">
+              <h3>One room per job</h3>
+              <dl class="ledger-list">
+                <div>
+                  <dt>Crew hours</dt>
+                  <dd class="tabular">22 hrs logged week to date</dd>
+                </div>
+                <div>
+                  <dt>Site expenses</dt>
+                  <dd class="tabular">$105.00 approved on the record</dd>
+                </div>
+                <div>
+                  <dt>Seat fees</dt>
+                  <dd>Zero per-person fees on Mango Crew</dd>
+                </div>
+              </dl>
+              <p class="ledger-note">Nothing is assigned, reimbursed, or signed off without your approval.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="night-section" id="receptionist" aria-labelledby="receptionist-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="receptionist-title">Every call you cannot take is one you ring back at 9pm. Or one that goes to someone else.</h2>
+          <p>Aimee answers in your business name day and night. She books from your real availability, quotes your rate card, and escalates anything sensitive straight to you.</p>
+        </div>
+
+        <div class="night-calls-grid">
+          <article class="call-card">
+            <h3>9:04 PM: Emergency hot water booked for 7:30am</h3>
+            <p class="call-dialogue">Tom calls with no hot water. Aimee checks Mike's real schedule, offers the first open slot tomorrow at 7:30am, quotes the $120 first-hour call-out fee from the rate card, captures 14 Larkin Street, and texts both Tom and Mike at 9:07 PM.</p>
+            <p class="call-outcome">Booked and confirmed. Nothing for you to do tonight.</p>
+          </article>
+
+          <article class="call-card">
+            <h3>9:40 PM: Possible gas smell escalated safely</h3>
+            <p class="call-dialogue">Priya calls worried she smells gas in her kitchen. Aimee refuses to guess or give advice, tells Priya to get everyone outside now and call the gas emergency line, and sends an urgent alert to Mike at 9:41 PM.</p>
+            <p class="call-outcome">No advice, no guessing. She gets them safe and gets you.</p>
+          </article>
+        </div>
+
+        <div class="pillars-grid" id="ai-ready">
+          <article class="pillar-item">
+            <h3>Bookable by AI assistants</h3>
+            <p>People are asking ChatGPT and Claude to find and book local businesses. Your Mango Desk page and MCP endpoint answer with your real prices and times.</p>
+          </article>
+          <article class="pillar-item">
+            <h3>Keep your existing number</h3>
+            <p>Forward only the calls you miss or cannot take. Calls you answer still come straight to you. Missed calls get a text back, and web visitors can book without ringing.</p>
+          </article>
+          <article class="pillar-item">
+            <h3>Hear her before customers do</h3>
+            <p>Speak with Aimee live in your browser to test your rules and tone before she takes a single customer call. <a class="inline-accent-link" href="./assistant/pub_mango_receptionist_marketing_v3/">Try Aimee now</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-band" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="rules-title">Always your rules. Your approval. Your way.</h2>
+          <p>Aimee works strictly inside the facts, prices, and permissions you set. You can step in or change any rule in seconds.</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-item">
+            <h3>She never makes up a price</h3>
+            <p>Anything not on your rate card comes straight to you.</p>
+          </article>
+          <article class="rule-item">
+            <h3>She never sends an unapproved quote</h3>
+            <p>You review and sign off every number before it reaches a customer.</p>
+          </article>
+          <article class="rule-item">
+            <h3>She never confirms payment cleared</h3>
+            <p>Customers pay you directly through Stripe, Square, or bank transfer. You confirm what landed.</p>
+          </article>
+          <article class="rule-item">
+            <h3>She never gives advice</h3>
+            <p>Sensitive, technical, or safety calls go straight to you with zero guessing.</p>
+          </article>
+          <article class="rule-item">
+            <h3>You see every conversation</h3>
+            <p>Read the full transcript and daily email summary of everything Aimee handles.</p>
+          </article>
+          <article class="rule-item">
+            <h3>Private by default</h3>
+            <p>Call audio is not kept. Transcripts are yours to keep or delete, and you can export everything any time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="pricing-title">Simple pricing that grows with you.</h2>
+          <p>Each plan adds more people Aimee looks after. Never a per-person fee. The 60-day trial includes everything except the live phone and specialist desks. All prices are in US dollars. Live in Australia and New Zealand, with more countries coming soon.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <h3>Free Front Desk</h3>
+            <p class="plan-price tabular">US$0</p>
+            <p class="plan-summary">Aimee works with you. No credit card and no time limit.</p>
+            <ul class="plan-features">
+              <li>Plan and price your jobs</li>
+              <li>Invoice businesses that send you work</li>
+              <li>Your own business page and review QR code</li>
+              <li>No live phone and no voice</li>
+            </ul>
+            <a class="plan-link" href="./sign-up/">Start free trial</a>
+          </article>
+
+          <article class="plan">
+            <h3>Mango Pro</h3>
+            <p class="plan-price tabular">US$20 <span class="plan-cycle">/ 30 days</span></p>
+            <p class="plan-summary">Customers and AI assistants who book online.</p>
+            <ul class="plan-features">
+              <li>A booking page you can share anywhere</li>
+              <li>Up to 25 bookings a cycle through your page</li>
+              <li>AI assistants can book you</li>
+              <li>Text only, no voice</li>
+            </ul>
+            <a class="plan-link" href="./sign-up/">Start free trial</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <h3>Mango Max</h3>
+            <p class="plan-price tabular">US$200 <span class="plan-cycle">/ 30 days</span></p>
+            <p class="plan-summary">Everyone who calls. Answers your phone day and night.</p>
+            <ul class="plan-features">
+              <li>Answers your phone, day and night</li>
+              <li>Talk to Aimee by voice on your website</li>
+              <li>50 bookings included every 30 days</li>
+              <li>Follows up quotes and unpaid invoices</li>
+              <li>Sorts receipts and expenses for tax time</li>
+            </ul>
+            <a class="btn-primary plan-cta" href="./sign-up/">Start your 60-day trial</a>
+            <p class="plan-footnote">Activate your phone line with a one-time US$5 activation.</p>
+          </article>
+
+          <article class="plan">
+            <h3>Mango Crew</h3>
+            <p class="plan-price tabular">from US$500 <span class="plan-cycle">/ 30 days</span></p>
+            <p class="plan-summary">Higher volume plus your whole crew and subcontractors.</p>
+            <ul class="plan-features">
+              <li>Everything in Mango Max</li>
+              <li>Schedule and dispatch your crew</li>
+              <li>Timesheets and expense approvals</li>
+              <li>No per-person fees</li>
+            </ul>
+            <a class="plan-link" href="./sign-up/">Start free trial</a>
+          </article>
+        </div>
+
+        <p class="pricing-note">Need more than Max? Specialist add-ons are listed on the <a href="./pricing/">full pricing page</a>.</p>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <h2 id="faq-title">Questions, answered.</h2>
+
+        <div class="accordion">
+          <details open>
+            <summary>What happens if Aimee does not know the answer?</summary>
+            <div class="faq-answer"><p>She takes the details and passes them to you. She never guesses prices, times, or answers.</p></div>
+          </details>
+          <details>
+            <summary>Is Aimee a real person?</summary>
+            <div class="faq-answer"><p>No. Aimee is an AI business manager and receptionist. She works inside the rules you set and passes anything she cannot handle to you.</p></div>
+          </details>
+          <details>
+            <summary>Can I use Mango Desk in my country?</summary>
+            <div class="faq-answer"><p>Mango Desk is an international company, and all prices are in US$. Contact us to confirm your country. Mango Desk is currently available in Australia and New Zealand. More countries are coming soon.</p></div>
+          </details>
+          <details>
+            <summary>Do I need a new phone number?</summary>
+            <div class="faq-answer"><p>No. Keep your number and forward only the calls you miss or cannot take. If you are busy or do not pick up, Aimee answers. Calls you do answer still come straight to you.</p></div>
+          </details>
+          <details>
+            <summary>Do I still need Calendly or other scheduling software?</summary>
+            <div class="faq-answer"><p>No, you do not. You can keep using it if you like, but Mango Desk takes care of scheduling for you.</p></div>
+          </details>
+          <details>
+            <summary>Do I still need Tradify, ServiceM8, or other job management software?</summary>
+            <div class="faq-answer"><p>No, you are free to keep using them. Aimee sits on top of your existing software and works alongside it.</p></div>
+          </details>
+          <details>
+            <summary>Does Aimee work with Stripe, Square, and my accounting software?</summary>
+            <div class="faq-answer"><p>Yes. Aimee works with payment processors like Stripe and Square, and with your accounting software, rather than replacing them.</p></div>
+          </details>
+          <details>
+            <summary>Will Aimee give advice to my clients?</summary>
+            <div class="faq-answer"><p>No. She books, answers the questions you have approved, and passes anything sensitive or unusual to you.</p></div>
+          </details>
+          <details>
+            <summary>What does Aimee sound like?</summary>
+            <div class="faq-answer"><p>Play the sample call at the top of this page, or <a href="./assistant/pub_mango_receptionist_marketing_v3/">talk to Aimee in your browser</a> before she speaks to a single customer.</p></div>
+          </details>
+          <details>
+            <summary>Does my accountant need to learn anything new?</summary>
+            <div class="faq-answer"><p>No. They get categorised records with receipts attached, exported to Xero, MYOB, QuickBooks, a spreadsheet, or PDF.</p></div>
+          </details>
+          <details>
+            <summary>How do I know it is working?</summary>
+            <div class="faq-answer"><p>Aimee emails you a daily summary of what she handled, and you can read the transcript and summary of every conversation in your account.</p></div>
+          </details>
+          <details>
+            <summary>What if Aimee gets something wrong?</summary>
+            <div class="faq-answer"><p>You see every conversation, and you can change or cancel any booking in a tap. She never offers a time your calendar does not have, never quotes a price that is not on your rate card, and anything she is unsure of comes to you instead of being guessed.</p></div>
+          </details>
+          <details>
+            <summary>What is the US$5 for?</summary>
+            <div class="faq-answer"><p>It is a one-time activation that covers your phone number, so Aimee can answer in your business name. During the trial it turns on the phone; after the trial, phone answering is part of Mango Max and Mango Crew.</p></div>
+          </details>
+          <details>
+            <summary>Can I cancel?</summary>
+            <div class="faq-answer"><p>Any time, from your account. Export your records first; closing your account deletes them.</p></div>
+          </details>
+          <details>
+            <summary>Is the free plan really free?</summary>
+            <div class="faq-answer"><p>Yes. No credit card and no time limit.</p></div>
+          </details>
+          <details>
+            <summary>What is an AI receptionist, and is Aimee a chatbot?</summary>
+            <div class="faq-answer"><p>An AI receptionist answers your business calls and messages, books jobs, and captures details when you cannot pick up. Aimee is an AI service agent, not a person. She works only from the facts you give her, and a person from your business can take over at any time.</p></div>
+          </details>
+          <details>
+            <summary>How do I sign up for Mango Desk?</summary>
+            <div class="faq-answer"><p>Go to <a href="./sign-up/">mangodesk.app/sign-up</a>, enter your email, and confirm the sign-in link we email you. It is free, with no card needed.</p></div>
+          </details>
+          <details>
+            <summary>Can I set up Mango Desk from ChatGPT or Claude?</summary>
+            <div class="faq-answer"><p>Yes. AI assistants like ChatGPT or Claude can connect to Mango Desk to book with you and help set up your account. Developers can inspect the MCP endpoint at <a href="https://mangodesk.app/mcp">mangodesk.app/mcp</a> and discovery file at <a href="./.well-known/mcp.json">/.well-known/mcp.json</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-stage" aria-labelledby="closing-title">
+      <img class="closing-image" src="./assets/images/evenings-back.jpg" alt="Relaxed couple at a warm dining table at dusk with a smartphone face down and laptop closed" width="1600" height="900">
+      <div class="closing-scrim" aria-hidden="true"></div>
+      <div class="container closing-content">
+        <h2 id="closing-title">Get your evenings back. Both of you.</h2>
+        <p>Movie on. Phone face down. Laptop shut. You do the work you trained for. Aimee handles the rest.</p>
+        <a class="btn-primary" href="./sign-up/">Start free trial</a>
+      </div>
+    </section>
+  </main>
+
+        <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="./">
+          <img class="brand-logo" src="./assets/brand/mango-logo.svg" alt="Mango Desk logo" width="28" height="28">
+          <span class="brand-name">mango desk</span>
+        </a>
+        <p>The operating system for service businesses.</p>
+        <p class="footer-mcp">For AI agents: connect <a href="https://mangodesk.app/mcp">mangodesk.app/mcp</a>. Discovery: <a href="./.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="./#manager">Business manager</a></li>
+          <li><a href="./#receptionist">Receptionist</a></li>
+          <li><a href="./features/">Features</a></li>
+          <li><a href="./features/">AI service agent</a></li>
+          <li><a href="./tradies/">For tradies</a></li>
+          <li><a href="./business/">For businesses</a></li>
+          <li><a href="./customers/">Customers</a></li>
+          <li><a href="./free-front-desk/">Free Front Desk</a></li>
+          <li><a href="./why-mango/">Why Mango</a></li>
+          <li><a href="./pricing/">Pricing</a></li>
+          <li><a href="./assistant/pub_mango_receptionist_marketing_v3/">Try Aimee demo</a></li>
+          <li><a href="./sign-up/">Sign up for Mango Desk</a></li>
+          <li><a href="./signin/">Sign in</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="./guides/">Guides</a></li>
+          <li><a href="./guides/after-hours-call-handling-for-trades.html">After-hours call guide</a></li>
+          <li><a href="./guides/builder-project-coordination-and-client-updates.html">Builder project guide</a></li>
+          <li><a href="./booked-solid/">Booked Solid ebook</a></li>
+          <li><a href="./consultant-guide/">Consultant guide</a></li>
+          <li><a href="./korea/">Korea (한국어)</a></li>
+          <li><a href="./affiliate/">Affiliate program</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company &amp; Developers</h3>
+        <ul>
+          <li><a href="./about/">About</a></li>
+          <li><a href="./contact/">Contact</a></li>
+          <li><a href="./help/">Help</a></li>
+          <li><a href="./careers/">Careers</a></li>
+          <li><a href="./security/">Security</a></li>
+          <li><a href="./developers/">Developers</a></li>
+          <li><a href="./api/v1/openapi.json">API (OpenAPI)</a></li>
+          <li><a href="./llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="./privacy/">Privacy</a></li>
+          <li><a href="./terms/">Terms of Service</a></li>
+          <li><a href="./cookies/">Cookies</a></li>
+          <li><a href="./acceptable-use/">Acceptable use</a></li>
+          <li><a href="./referral-terms/">Referral terms</a></li>
+          <li><a href="./legal/dpa/">DPA</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-trades">
+      <span class="footer-trades-label">Answering services by trade</span>
+      <a href="./electrician-answering-service/">Electrician</a>
+        <a href="./plumber-answering-service/">Plumber</a>
+        <a href="./hvac-answering-service/">HVAC</a>
+        <a href="./roofer-answering-service/">Roofer</a>
+        <a href="./handyman-answering-service/">Handyman</a>
+        <a href="./locksmith-answering-service/">Locksmith</a>
+        <a href="./garage-door-answering-service/">Garage door</a>
+        <a href="./pest-control-answering-service/">Pest control</a>
+        <a href="./tree-service-answering-service/">Tree service</a>
+        <a href="./appliance-repair-answering-service/">Appliance repair</a>
+        <a href="./real-estate-answering-service/">Real estate</a>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Mango Dog Pty Ltd. All rights reserved. An international company. Prices in US$. Available in Australia and New Zealand. More countries coming soon. Proudly made in Australia.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

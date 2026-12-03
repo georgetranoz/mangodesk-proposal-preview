@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Developers: API, MCP, OAuth and webhooks | Mango Desk</title>
+  <meta name="description" content="Build tenant-scoped Mango Desk integrations with OAuth 2.1, REST, authenticated MCP, signed webhooks and the ServiceM8 connected app.">
+  <meta name="theme-color" content="#EE6A1A">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/mango-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" aria-label="Mango Desk home">
+        <img class="brand-logo" src="../assets/brand/mango-logo.svg" alt="Mango Desk logo" width="32" height="32">
+        <span class="brand-name">mango desk</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="../features/">Features</a>
+        <a href="../tradies/">Tradies</a>
+        <a href="../customers/">Customers</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../guides/">Guides</a>
+        <a href="../booked-solid/">Booked Solid</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-signin" href="../signin/">Sign in</a>
+        <a class="btn-header" href="../sign-up/">Start free trial</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="../features/">Features</a>
+        <a href="../tradies/">Tradies</a>
+        <a href="../business/">Business</a>
+        <a href="../customers/">Customers</a>
+        <a href="../pricing/">Pricing</a>
+        <a href="../guides/">Guides</a>
+        <a href="../booked-solid/">Booked Solid</a>
+        <a href="../assistant/pub_mango_receptionist_marketing_v3/">Try Aimee</a>
+        <a href="../korea/">Korea</a>
+        <a href="../signin/">Sign in</a>
+        <a class="btn-primary mobile-cta" href="../sign-up/">Start free trial</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="subpage-hero">
+      <div class="container">
+        <h1>Developers</h1>
+        <p>Build tenant-scoped Mango Desk integrations with OAuth 2.1, REST, authenticated MCP, signed webhooks and the ServiceM8 connected app.</p>
+        <div class="subpage-cta">
+          <a class="btn-primary" href="../sign-up/">Start free trial</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="subpage-body">
+      <div class="container">
+
+      <section class="subpage-section">
+        <p>Three faces, one core</p>
+      </section>
+      <section class="subpage-section">
+        <h2>One core, deliberate projections.</h2>
+        <p>Write a script against REST, let an AI agent use an approved MCP tool, or wire real-time webhooks into your stack. Each surface has its own allowlist and permissions; an external key never inherits Console Aimee&#x27;s private owner controls.</p>
+        <h3>REST API</h3>
+        <p>A versioned, scope-filtered /v1 integration surface for published business records and actions. Consistent envelopes, typed errors, idempotency keys, and cursor pagination,  the dependable stuff integrations are built on.</p>
+        <h3>MCP server</h3>
+        <p>Mango speaks the Model Context Protocol natively. Use the authenticated tenant endpoint for a real business connection; the public endpoint is only for product questions. Tenant tools are published and filtered to each key&#x27;s or grant&#x27;s scopes.</p>
+        <h3>Webhooks</h3>
+        <p>Get a signed event the moment a call lands or a booking is made,  so teams stop entering the same work context twice. HMAC-signed, retried, replayable. The backbone of the Zapier app.</p>
+        <p>Quickstart</p>
+      </section>
+      <section class="subpage-section">
+        <h2>From zero to your first call in four steps.</h2>
+        <h3>Create a key</h3>
+        <p>In your console, open Settings → API keys, name a key, and pick its scopes. You&#x27;ll see the secret once,  store it safely.</p>
+        <h3>Verify it</h3>
+        <p>Confirm the key resolves to your business and scopes.</p>
+        <h3>Make a request</h3>
+        <p>List this week&#x27;s work contexts,  or create a contact. Every non-GET REST write requires an Idempotency-Key header; a write without one returns 400 with code idempotency_key_required. Reuse the same key only to retry the exact same request. Missing-key response: { &quot;error&quot;: { &quot;type&quot;: &quot;idempotency_error&quot;, &quot;code&quot;: &quot;idempotency_key_required&quot;, &quot;message&quot;: &quot;Send an Idempotency-Key header with this request, and reuse the same key only when retrying the exact same action.&quot; } }</p>
+        <h3>Connect your platform</h3>
+        <p>For one business, give your platform the scoped key as a Bearer credential. For a multi-tenant platform, use OAuth 2.1 + PKCE so each owner signs in, reviews scopes and can revoke access. Then use the same Bearer credential with https://mangodesk.app/mcp/v1 or REST, and subscribe to verified webhooks for changes.</p>
+        <p>Authentication &amp; scopes</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Scoped keys. Least privilege by default.</h2>
+        <p>Keys are Stripe-style secrets (mrk_live_… / mrk_test_…), hashed at rest, revocable, and attributed. A key can do only what its scopes allow,  enforced on our side, never trusted from the request. Partner apps use OAuth 2.1 authorization code + S256 PKCE Live now so the business owner can review scopes and revoke access without sharing a key. Never put a Mango key in browser code, a mobile app binary, a chat transcript or a webhook URL. Test keys (mrk_test_…) are issued by an owner or admin session with env &quot;test&quot;. A test key is a live key: its writes are real records, its reads see every row, and its messages, owner mail, booking cancels that move a deposit refund and webhook events run as a live key&#x27;s do. It reaches every tool and route a live key with the same scopes reaches.</p>
+        <p>What still needs a human. A key or OAuth grant can do most of the business, but these steps stay with the owner: paying through Stripe-hosted checkout (payment happens on Stripe&#x27;s page, never through the API); the accounting provider&#x27;s consent screen; a one-time secret (API key, webhook signing secret, calendar feed link), emailed to the owner and never returned by a tool; approving an account closure from an emailed link; the emailed sign-in link for an owner&#x27;s first sign-in to Console; owner re-verification when an owner&#x27;s authority has been disabled; and SMTP credentials, which are entered in Console only. The AI-spend cap is headless: llm_budget_get and llm_budget_set.</p>
+        <h3>Read</h3>
+        <p>Choose only what the integration needs.</p>
+        <ul>
+          <li>contacts:read</li>
+          <li>work_contexts:read</li>
+          <li>schedule:read</li>
+          <li>calls:read</li>
+          <li>commercial_proposals:read</li>
+          <li>invoices:read</li>
+          <li>kb:read</li>
+          <li>files:read</li>
+          <li>integrations:read</li>
+        </ul>
+        <h3>Write</h3>
+        <p>Create and update published records.</p>
+        <ul>
+          <li>contacts:write</li>
+          <li>work_contexts:write</li>
+          <li>schedule:write</li>
+          <li>followups:write</li>
+          <li>invoices:write</li>
+          <li>invoices:issue</li>
+          <li>invoices:mark_paid</li>
+          <li>files:write</li>
+          <li>imports:write</li>
+        </ul>
+        <h3>Send</h3>
+        <p>Reach out on the business&#x27;s behalf.</p>
+        <ul>
+          <li>messages:send</li>
+          <li>commercial_proposals:send</li>
+          <li>files:send</li>
+        </ul>
+        <h3>Destructive</h3>
+        <p>Explicit and never bundled into a default grant.</p>
+        <ul>
+          <li>bookings:cancel</li>
+          <li>contacts:delete</li>
+          <li>work_contexts:delete</li>
+          <li>followups:delete</li>
+          <li>invoices:delete</li>
+          <li>commercial_proposals:delete</li>
+        </ul>
+        <h3>Area scopes</h3>
+        <p>Each area has a read, a write and an act scope. Act is consequential and confirm-gated. A key carries only the areas it was granted.</p>
+        <ul>
+          <li>invoicing: invoicing:read invoicing:write invoicing:act</li>
+          <li>crew: crew:read crew:write crew:act</li>
+          <li>crm: crm:read crm:write crm:act</li>
+          <li>jobs: jobs:read jobs:write jobs:act</li>
+          <li>scheduling: scheduling:read scheduling:write scheduling:act</li>
+          <li>accounting: accounting:read accounting:write accounting:act</li>
+          <li>settings: settings:read settings:write settings:act</li>
+          <li>messaging: messaging:read messaging:write messaging:act</li>
+          <li>brief: brief:read brief:write brief:act</li>
+          <li>vault: vault:read vault:write vault:act</li>
+          <li>payments: payments:read payments:write payments:act</li>
+          <li>billing: billing:read billing:write billing:act</li>
+          <li>knowledge: knowledge:read knowledge:write knowledge:act</li>
+          <li>account: account:read account:write account:act</li>
+        </ul>
+        <p>owner:full expands to every fine owner scope when a key is issued with it.</p>
+        <p>REST API</p>
+        <p>Live now</p>
+      </section>
+      <section class="subpage-section">
+        <h2>A scoped integration surface, not an exported console.</h2>
+        <p>Rate limits are per key and per 15-minute window: 600 read requests and 120 write requests. Requests over the limit are refused with HTTP 429 and a Retry-After header.</p>
+        <p>Predictable published resources under https://mangodesk.app/api/v1. Consistent { data } envelopes (lists add has_more and next_cursor), typed errors as { error: { type, code, message } }, cursor pagination, and an OpenAPI 3.1 spec at https://mangodesk.app/api/v1/openapi.json. Owner actions, including plan changes, are listed only to keys and grants whose scopes allow them. A paid plan change completes in Stripe&#x27;s billing portal. Limits: 600 reads and 120 writes per API key per 15 minutes. Responses to authenticated calls carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (epoch seconds); a call over the limit returns 429 rate_limited with Retry-After. Responses to authenticated calls carry an X-Request-Id header. A plan&#x27;s booking allowance is counted per billing cycle; once it is used up the booking is refused and the refusal names the plan and the number, for example &quot;You&#x27;ve reached Mango Pro&#x27;s 25 bookings for this cycle.&quot;</p>
+        <h3>Routes</h3>
+        <p>Every route below is documented in the OpenAPI 3.1 document at https://mangodesk.app/api/v1/openapi.json.</p>
+        <ul>
+          <li>GET /api/v1/agent/manifest</li>
+          <li>GET /api/v1/availability</li>
+          <li>GET /api/v1/availability/slots</li>
+          <li>GET /api/v1/bookings</li>
+          <li>GET /api/v1/bookings/{id}</li>
+          <li>GET /api/v1/calls</li>
+          <li>GET /api/v1/calls/{id}</li>
+          <li>GET /api/v1/commercial-proposals</li>
+          <li>GET /api/v1/commercial-proposals/{id}</li>
+          <li>GET /api/v1/contacts</li>
+          <li>GET /api/v1/contacts/{id}</li>
+          <li>GET /api/v1/context</li>
+          <li>GET /api/v1/files</li>
+          <li>GET /api/v1/files/{id}</li>
+          <li>GET /api/v1/followups</li>
+          <li>GET /api/v1/followups/{id}</li>
+          <li>GET /api/v1/intake/status</li>
+          <li>GET /api/v1/integrations</li>
+          <li>GET /api/v1/integrations/servicem8</li>
+          <li>GET /api/v1/invoices</li>
+          <li>GET /api/v1/invoices/{id}</li>
+          <li>GET /api/v1/kb/documents</li>
+          <li>GET /api/v1/kb/documents/{id}</li>
+          <li>GET /api/v1/kb/search</li>
+          <li>GET /api/v1/me</li>
+          <li>GET /api/v1/notes</li>
+          <li>GET /api/v1/notes/{id}</li>
+          <li>GET /api/v1/openapi.json</li>
+          <li>GET /api/v1/settings</li>
+          <li>GET /api/v1/work-contexts</li>
+          <li>GET /api/v1/work-contexts/{id}</li>
+          <li>PATCH /api/v1/contacts/{id}</li>
+          <li>PATCH /api/v1/work-contexts/{id}</li>
+          <li>POST /api/v1/bookings</li>
+          <li>POST /api/v1/bookings/{id}/cancel</li>
+          <li>POST /api/v1/bookings/{id}/reschedule</li>
+          <li>POST /api/v1/commercial-proposals/{id}/delete</li>
+          <li>POST /api/v1/commercial-proposals/{id}/send</li>
+          <li>POST /api/v1/contacts</li>
+          <li>POST /api/v1/contacts/{id}/delete</li>
+          <li>POST /api/v1/contacts/{id}/notes</li>
+          <li>POST /api/v1/files/{id}/delete</li>
+          <li>POST /api/v1/files/{id}/send</li>
+          <li>POST /api/v1/followups</li>
+          <li>POST /api/v1/followups/{id}/complete</li>
+          <li>POST /api/v1/followups/{id}/delete</li>
+          <li>POST /api/v1/imports</li>
+          <li>POST /api/v1/invoices</li>
+          <li>POST /api/v1/invoices/{id}/delete</li>
+          <li>POST /api/v1/invoices/{id}/issue</li>
+          <li>POST /api/v1/invoices/{id}/mark-paid</li>
+          <li>POST /api/v1/messages</li>
+          <li>POST /api/v1/work-contexts</li>
+          <li>POST /api/v1/work-contexts/{id}/appointment</li>
+          <li>POST /api/v1/work-contexts/{id}/delete</li>
+          <li>POST /api/v1/work-contexts/{id}/notes</li>
+        </ul>
+        <p>Model Context Protocol</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Agent access with clear capability boundaries.</h2>
+        <p>On the public owner-signup MCP at https://mangodesk.app/mcp, mutating owner tools are limited to 12 calls per hour per IP by default; owner__continue and owner__get_status allow 60 calls per hour per IP for polling.</p>
+        <p>Connect Claude, ChatGPT, a field-service platform or your own agent to the endpoint that matches its task. Marketing MCP answers public product questions. A real service-business platform connection uses authenticated tenant MCP at https://mangodesk.app/mcp/v1 with a scoped API key or OAuth access token. Tools are filtered on the server by the bound tenant and scopes. Console Aimee uses a separate session-bound private registry for owner-approved operations.</p>
+        <h3>Connecting a client</h3>
+        <p>Mango speaks the ordinary MCP handshake, so any standard client connects with no custom code: send initialize, then notifications/initialized, then tools/list. Supported revisions are 2025-11-25, 2025-06-18 and 2025-03-26; ask for anything else and the server negotiates down to one it supports rather than failing,  read result.protocolVersion and carry on. No bespoke headers are needed, and Mcp-Session-Id is accepted and ignored because Mango keeps no transport session.</p>
+        <p>There is also an opt-in stateless dialect, 2026-07-28,  no handshake, per-request params._meta, and Mcp-Method/Mcp-Name headers that must match the request. You only get it by explicitly declaring that version, so ignore it unless you want it.</p>
+        <h3>Live now Public receptionist</h3>
+        <p>Answer-engine and agent tools,  pricing, how-it-works, capture an enquiry, book an onboarding call. No key required.</p>
+        <h3>Live now Authenticated tenant tools</h3>
+        <p>Published tenant operations, scoped to a key or OAuth grant, at https://mangodesk.app/mcp/v1. Connect with Authorization: Bearer &lt;credential&gt;; call account__me first to verify the bound business and scopes, then list tools. Tools are filtered to the caller&#x27;s scopes, an agent sees only the explicitly released capabilities. Billing plan and specialist-agent changes are owner-confirmed on this endpoint for keys with the billing scope; a paid change completes in Stripe&#x27;s billing portal.</p>
+        <p>Deleting a record removes it from your view permanently,  404 afterward, gone from every list,  but a delete that would strand open work or an unsettled document refuses with 409 and a blockers list naming exactly what&#x27;s in the way, never a silent cascade. A paid invoice specifically refuses deletion (Australian tax retention). Two operations are deliberately not published: commercial-proposal create (no bare-entry path,  quotes are cost-model-driven) and invoice update (no edit primitive exists anywhere in Mango, Console included); create → delete → recreate covers a correction. Bringing in another system&#x27;s history at once, not just one record at a time? imports__create creates or updates up to 200 records per call, deduplicated by your own externalRef so re-submitting the same data updates instead of duplicating.</p>
+        <p>Webhooks</p>
+        <p>Live now</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Stop teams entering every work context twice.</h2>
+        <p>Owners and admins manage endpoint URLs in Console, and an API key with the settings scope can manage them through the developer_webhook tools on /mcp/v1. Mango pushes the verified events below, retries failures with backoff, and preserves a replayable delivery log. Verify the timestamped Mango-Signature HMAC-SHA256 header over timestamp.raw_body, reject stale timestamps, and de-duplicate on the stable event ID before processing a payload. Delivery is at least once; do not treat a retry as a new work context.</p>
+        <p>Connected apps</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Meet every platform where it already works.</h2>
+        <p>ServiceM8 is the first provider adapter. An owner or admin authorizes it from Console and chooses read-only or read/write access. Mango imports ServiceM8 contacts, work contexts, and scheduled activities; read/write mode can export Mango-origin contacts, work contexts, and appointments. Provider credentials are encrypted, webhook notifications are de-duplicated, and disconnect revokes the local connection. ServiceM8 appears in Console integrations when its provider credentials are configured.</p>
+        <p>For any other platform, call GET /integrations?market=AU|NZ|GB|US or the authenticated integrations__catalog MCP tool. It distinguishes a live native connector from a bring-your-own REST/MCP/webhook path, planned work and partner programmes, so an integrator is never misled by a logo wall. simPRO, Fergus, BigChange and Jobber are planned adapter tracks; Tradify, Housecall Pro and ServiceTitan require provider partnership or approval. If the platform runs an agent, it can use authenticated MCP. Known-party Aimee-to-Aimee coordination is deliberately narrower: it exchanges only approved availability inside a relationship-specific mandate, not customer data, price, scope, contract or payment terms.</p>
+        <p>Access points</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Everything an agent needs to discover us.</h2>
+        <p>Machine-readable entry points,  hit them directly, or let an AI agent find its own way in.</p>
+        <h3>MCP endpoint (live)</h3>
+        <p>https://mangodesk.app/mcp</p>
+        <p>Public receptionist tools,  available now.</p>
+        <h3>llms.txt</h3>
+        <p>https://mangodesk.app/llms.txt</p>
+        <p>Agent-readable index of the platform.</p>
+        <h3>Developer manifest</h3>
+        <p>https://mangodesk.app/.well-known/mango-developer.json</p>
+        <p>Machine manifest: endpoints, auth, scopes, events.</p>
+        <h3>REST base</h3>
+        <p>https://mangodesk.app/api/v1</p>
+        <p>Versioned /v1 API.</p>
+        <h3>Authenticated MCP</h3>
+        <p>https://mangodesk.app/mcp/v1</p>
+        <p>Published tenant tools, filtered by bearer scopes.</p>
+        <h3>OpenAPI 3.1</h3>
+        <p>https://mangodesk.app/api/v1/openapi.json</p>
+        <p>Machine-readable operation contract.</p>
+        <p>Developer access</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Create a scoped key or register an OAuth client.</h2>
+        <p>Owners can create API keys in Console. Partner apps can use the OAuth discovery metadata and authorization flow; contact us when you need a confidential client registration or integration review.</p>
+      </section>
+      <section class="subpage-section">
+        <h2>Tool catalogue</h2>
+        <p>Every authenticated tenant tool: its MCP name, REST call, scope, inputs, output and one example. Generated from the registries by scripts/seo/build-agent-catalogue.ts.</p>
+        <p>Claude Code owner signup: claude mcp add --transport http mango-desk https://mangodesk.app/mcp</p>
+      </section>
+
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="../">
+          <img class="brand-logo" src="../assets/brand/mango-logo.svg" alt="Mango Desk logo" width="28" height="28">
+          <span class="brand-name">mango desk</span>
+        </a>
+        <p>The operating system for service businesses.</p>
+        <p class="footer-mcp">For AI agents: connect <a href="https://mangodesk.app/mcp">mangodesk.app/mcp</a>. Discovery: <a href="../.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="../#manager">Business manager</a></li>
+          <li><a href="../#receptionist">Receptionist</a></li>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../features/">AI service agent</a></li>
+          <li><a href="../tradies/">For tradies</a></li>
+          <li><a href="../business/">For businesses</a></li>
+          <li><a href="../customers/">Customers</a></li>
+          <li><a href="../free-front-desk/">Free Front Desk</a></li>
+          <li><a href="../why-mango/">Why Mango</a></li>
+          <li><a href="../pricing/">Pricing</a></li>
+          <li><a href="../assistant/pub_mango_receptionist_marketing_v3/">Try Aimee demo</a></li>
+          <li><a href="../sign-up/">Sign up for Mango Desk</a></li>
+          <li><a href="../signin/">Sign in</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a href="../guides/after-hours-call-handling-for-trades.html">After-hours call guide</a></li>
+          <li><a href="../guides/builder-project-coordination-and-client-updates.html">Builder project guide</a></li>
+          <li><a href="../booked-solid/">Booked Solid ebook</a></li>
+          <li><a href="../consultant-guide/">Consultant guide</a></li>
+          <li><a href="../korea/">Korea (한국어)</a></li>
+          <li><a href="../affiliate/">Affiliate program</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company &amp; Developers</h3>
+        <ul>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../contact/">Contact</a></li>
+          <li><a href="../help/">Help</a></li>
+          <li><a href="../careers/">Careers</a></li>
+          <li><a href="../security/">Security</a></li>
+          <li><a href="../developers/">Developers</a></li>
+          <li><a href="../api/v1/openapi.json">API (OpenAPI)</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../terms/">Terms of Service</a></li>
+          <li><a href="../cookies/">Cookies</a></li>
+          <li><a href="../acceptable-use/">Acceptable use</a></li>
+          <li><a href="../referral-terms/">Referral terms</a></li>
+          <li><a href="../legal/dpa/">DPA</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-trades">
+      <span class="footer-trades-label">Answering services by trade</span>
+      <a href="../electrician-answering-service/">Electrician</a>
+        <a href="../plumber-answering-service/">Plumber</a>
+        <a href="../hvac-answering-service/">HVAC</a>
+        <a href="../roofer-answering-service/">Roofer</a>
+        <a href="../handyman-answering-service/">Handyman</a>
+        <a href="../locksmith-answering-service/">Locksmith</a>
+        <a href="../garage-door-answering-service/">Garage door</a>
+        <a href="../pest-control-answering-service/">Pest control</a>
+        <a href="../tree-service-answering-service/">Tree service</a>
+        <a href="../appliance-repair-answering-service/">Appliance repair</a>
+        <a href="../real-estate-answering-service/">Real estate</a>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Mango Dog Pty Ltd. All rights reserved. An international company. Prices in US$. Available in Australia and New Zealand. More countries coming soon. Proudly made in Australia.</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
