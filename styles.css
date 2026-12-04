@@ -4384,3 +4384,157 @@ ol.steps {
     max-width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   FINAL 46-PAGE AUDIT POLISHES (CONTRAST, SKIP LINKS, ICONS, BUTTONS)
+   ========================================================================== */
+
+/* Polish A: High-contrast metadata & version notes inside dark .page-hero */
+.page-hero .meta,
+.page-hero .ver-note,
+.page-hero p {
+  color: #CBD5E1 !important;
+}
+
+.page-hero strong,
+.page-hero b {
+  color: #FFFFFF !important;
+}
+
+/* Crisp pill spacing for legal cross-nav links above TOC */
+.doc-side nav,
+.doc-side .legal-links,
+.ported-content .toc-wrap nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.doc-side > a,
+.doc-side p > a,
+.ported-content .legal-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  margin: 0.2rem 0.3rem 0.2rem 0;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  color: var(--ink-1) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.doc-side > a:hover,
+.doc-side p > a:hover {
+  border-color: var(--mango);
+  background: var(--mango-soft);
+}
+
+/* Polish B: Accessible visually-hidden skip links until keyboard focus */
+.skip {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.skip:focus {
+  position: fixed !important;
+  left: 12px !important;
+  top: 12px !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 9999 !important;
+  padding: 0.65rem 1.1rem !important;
+  border-radius: 999px !important;
+  background: #0B1220 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* Polish C: High-contrast primary/secondary buttons inside dark heroes */
+.ported-content .marketingButton.primary,
+.ported-content a.marketingButton.primary,
+.ported-content button.marketingButton.primary,
+.ported-content .tlCta,
+.ported-content a.primary {
+  background-color: var(--mango) !important;
+  color: #060C14 !important;
+  border: 0 !important;
+}
+
+.ported-content .marketingHeroSection .marketingButton.secondary,
+.ported-content .tlHero .tlCtaGhost,
+.ported-content .page-hero .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.30) !important;
+}
+
+/* Polish D: Constrain Booked Solid & Features SVGs */
+svg.nt-ico,
+svg.lc-spark,
+svg.spark {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+svg.big-mango {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  display: inline-block;
+}
+
+/* Polish E: Clean stats bar on /features/ & hide overlapping sticky CTA bars */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.stats > * {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-card);
+}
+
+.tlStickyCta,
+.sticky-cta,
+.mobile-sticky-cta {
+  display: none !important;
+}
+
+/* Prevent pricing/comparison tables from widening mobile viewport past 390px */
+.marketingHomePage,
+.marketingPricingSection,
+.marketingComparison,
+.ported-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.marketingTierTableWrap,
+.marketingComparisonTableWrap,
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
