@@ -300,7 +300,7 @@ a:focus-visible {
 }
 
 /* Futuristic Hero (Full-Bleed Obsidian + Female Plumber Tradie) */
-.hero:not(.live-scope *) {
+.page-home .hero {
   position: relative;
   min-height: min(920px, 100svh);
   display: flex;
@@ -317,13 +317,21 @@ a:focus-visible {
   pointer-events: none;
 }
 
+.hero-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 78% 22%;
+  object-position: 60% 18%;
 }
 
 .hero-grid-overlay {
@@ -354,7 +362,7 @@ a:focus-visible {
   gap: 2.75rem;
 }
 
-.hero-copy:not(.live-scope *) {
+.hero-copy {
   max-width: 720px;
 }
 
@@ -381,7 +389,7 @@ a:focus-visible {
 }
 
 /* Futuristic Frosted-Glass Live Audio Call Dock */
-.call-dock:not(.live-scope *) {
+.call-dock {
   background: rgba(8, 17, 29, 0.78);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -639,7 +647,7 @@ h3 {
   padding: 6rem 0;
 }
 
-.week-grid:not(.live-scope *) {
+.week-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
   gap: 4rem;
@@ -1101,14 +1109,14 @@ h3 {
   border-bottom: 1px solid var(--daylight-border-strong);
 }
 
-.plan:not(.live-scope *) {
+.plan {
   padding: 2.25rem 1.75rem;
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--daylight-border);
 }
 
-.plan:last-child:not(.live-scope *) {
+.plan:last-child {
   border-right: 0;
 }
 
@@ -1544,11 +1552,11 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .plan:not(.live-scope *) {
+  .plan {
     border-bottom: 1px solid var(--daylight-border);
   }
 
-  .plan:nth-child(2n):not(.live-scope *) {
+  .plan:nth-child(2n) {
     border-right: 0;
   }
 
@@ -1569,7 +1577,7 @@ h3 {
     align-items: center;
   }
 
-  .week-grid:not(.live-scope *),
+  .week-grid,
   .stage-panel,
   .night-calls-grid,
   .subpage-grid,
@@ -1593,14 +1601,14 @@ h3 {
     width: calc(100% - 2rem);
   }
 
-  .hero:not(.live-scope *) {
+  .hero {
     min-height: 0;
     padding: 5.75rem 0 2.5rem;
   }
 
   .hero-photo {
-    object-position: 76% 18%;
-    opacity: 0.42;
+    object-position: center 14%;
+    opacity: 0.54;
   }
 
   .hero-title {
@@ -1608,7 +1616,7 @@ h3 {
     line-height: 0.98;
   }
 
-  .call-dock:not(.live-scope *) {
+  .call-dock {
     padding: 1rem;
   }
 
@@ -1663,7 +1671,7 @@ h3 {
     text-align: center;
   }
 
-  .plan:not(.live-scope *) {
+  .plan {
     padding: 1.75rem 1.25rem;
     border-right: 0;
   }
@@ -1941,14 +1949,14 @@ h3 {
 }
 
 /* Responsive table scroll wrapper and strict mobile 390px footer wrapping */
-.table-scroll:not(.live-scope *) {
+.table-scroll {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.table-scroll > table:not(.live-scope *) {
+.table-scroll > table {
   display: table;
   width: 100%;
 }
@@ -1992,6 +2000,603 @@ h3 {
   }
 }
 
-/* Hosted-copy fix: pages without the dark home hero showed a transparent header (white text on a light page).
-   Give them the same solid dark bar the header gets once scrolled. */
-body:not(:has(#main>.hero)) .site-header{background-color:rgba(6,12,20,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:var(--obsidian-border)}
+/* ===== Production Polish (F1-F18, P1-P10, W1-W9) ===== */
+
+/* F2: Always high-contrast dark obsidian header on all subpages (including /sign-up/) */
+body:not(.page-home) .site-header {
+  background-color: rgba(6, 12, 20, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--obsidian-border);
+}
+
+/* F7: Strictly 2 font families across all ported bodies */
+.ported-content,
+.ported-content p,
+.ported-content li,
+.ported-content td,
+.ported-content th,
+.ported-content input,
+.ported-content button,
+.ported-content label,
+.ported-content a {
+  font-family: var(--font-body);
+}
+
+.ported-content h1,
+.ported-content h2,
+.ported-content h3,
+.ported-content h4 {
+  font-family: var(--font-display);
+}
+
+/* F5: Eliminate 70px extra empty space under header on subpages */
+.ported-content {
+  padding-top: 2rem;
+}
+
+.ported-content > section:first-child,
+.ported-content > div:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* F12: Compact heading scale on /demo/ */
+.page-demo .ported-content h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+/* F13: Korean word-break: keep-all */
+:lang(ko) h1,
+:lang(ko) h2,
+:lang(ko) h3,
+:lang(ko) p,
+:lang(ko) li {
+  word-break: keep-all;
+}
+
+/* F3 & P1: Floating Futuristic Cookie Consent Dialog (driven by /assets/js/consent.js) */
+.consent {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: min(420px, calc(100vw - 2rem));
+  z-index: 260;
+  background: rgba(8, 16, 28, 0.96);
+  color: var(--ink-light);
+  border: 1px solid var(--obsidian-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.consent h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+.consent p {
+  margin: 0 0 0.9rem;
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+  line-height: 1.5;
+}
+
+.consent a {
+  color: var(--mango-text-dark);
+  font-weight: 600;
+}
+
+.consent-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--obsidian-border);
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.consent-row b {
+  display: block;
+  color: var(--ink-light);
+}
+
+.consent-row small {
+  display: block;
+  color: var(--ink-light-muted);
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.consent .btn {
+  appearance: none;
+  border-radius: 999px;
+  padding: 0.52rem 0.95rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--obsidian-border-strong);
+}
+
+.consent .btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-light);
+}
+
+.consent .btn-primary {
+  background: var(--mango);
+  color: var(--obsidian);
+  border-color: transparent;
+}
+
+/* F4 & W5: Footer Cookie preferences button */
+.footer-cookie-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+  cursor: pointer;
+  text-align: left;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-cookie-btn:hover {
+  color: var(--ink-light);
+  text-decoration: underline;
+}
+
+/* F15: Tappable >=32px footer links on mobile */
+.footer-col a,
+.footer-trades a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 0;
+}
+
+/* F8: Phone header keeps Sign in + Start Free Trial visible and opaque drawer */
+@media (max-width: 860px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .nav-signin {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    min-height: 36px;
+  }
+
+  .btn-header {
+    display: inline-flex;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8125rem;
+    min-height: 36px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .header-inner {
+    width: calc(100% - 1.25rem);
+    gap: 0.45rem;
+  }
+
+  .brand {
+    gap: 0.4rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav-signin {
+    font-size: 0.78rem;
+  }
+
+  .btn-header {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-toggle {
+    padding: 0.36rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .mobile-drawer {
+    background-color: #060C14;
+    position: relative;
+    z-index: 150;
+  }
+}
+
+/* P6: Live calculator output box */
+.calc-live-summary {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--obsidian);
+  color: var(--ink-light);
+  font-size: var(--text-body);
+}
+
+.calc-live-summary strong {
+  color: var(--mango-text-dark);
+}
+
+/* F16: Prevent overlapping field-help hints */
+[title*="Nothing is saved"] + .field-hint,
+.tap-help-hint {
+  position: static !important;
+  margin-top: 0.35rem;
+}
+
+/* F17: Sticky mobile CTA bar on all 11 trade pages */
+.trade-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .trade-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 140;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    background: rgba(6, 12, 20, 0.96);
+    border-top: 1px solid var(--obsidian-border-strong);
+    backdrop-filter: blur(14px);
+  }
+
+  .trade-sticky-bar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    min-height: 40px;
+  }
+
+  .trade-sticky-bar .sticky-secondary {
+    border: 1px solid var(--obsidian-border-strong);
+    color: var(--ink-light);
+  }
+
+  .trade-sticky-bar .sticky-primary {
+    background: var(--mango);
+    color: var(--obsidian);
+  }
+
+  body.page-trade {
+    padding-bottom: 66px;
+  }
+}
+
+/* F10 & P3: Standalone Futuristic Aimee Assistant Demo Page */
+body.page-assistant {
+  background: var(--obsidian);
+  color: var(--ink-light);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.assistant-shell {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.assistant-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--obsidian-border);
+}
+
+.assistant-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.assistant-hero img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--mango);
+  object-fit: cover;
+}
+
+.assistant-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  color: var(--ink-light);
+}
+
+.assistant-hero p {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+}
+
+.assistant-chat-card {
+  background: rgba(13, 24, 39, 0.84);
+  border: 1px solid var(--obsidian-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.assistant-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 180px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.chat-bubble {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  max-width: 88%;
+}
+
+.chat-aimee {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink-light);
+  align-self: flex-start;
+}
+
+.chat-aimee a {
+  color: var(--mango-text-dark);
+}
+
+.chat-user {
+  background: var(--mango);
+  color: var(--obsidian);
+  font-weight: 600;
+  align-self: flex-end;
+}
+
+.assistant-composer {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.assistant-composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--obsidian-border-strong);
+  background: rgba(6, 12, 20, 0.85);
+  color: var(--ink-light);
+}
+
+.assistant-composer button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.assistant-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: var(--text-sm);
+  color: var(--ink-light-muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--obsidian-border);
+}
+
+.assistant-footer-links a {
+  color: var(--ink-light-muted);
+  text-decoration: none;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.assistant-footer-links a:hover {
+  color: var(--ink-light);
+}
+
+/* ===== Independent Verifier 15-Defect Polish ===== */
+
+/* Defect #1 & #11: Hero hi-vis framing, circular avatars, no underline on mute-btn */
+.page-home .hero-photo {
+  object-position: 68% 22%;
+}
+
+.mute-btn {
+  text-decoration: none;
+}
+
+.call-dock-avatars {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.call-dock-avatars img {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Defect #2 & #7: Unified futuristic buttons, inputs, pills, and WCAG AA orange pill contrast */
+.ported-content a.btn-primary,
+.ported-content a.cta-primary,
+.ported-content a.button,
+.ported-content a.btn,
+.ported-content a[class*="primary"],
+.ported-content a[class*="cta"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background-color: var(--mango);
+  color: #060C14 !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  padding: 0.72rem 1.35rem;
+  min-height: 44px;
+  border: 0;
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.ported-content a.btn-primary:hover,
+.ported-content a.cta-primary:hover,
+.ported-content a[class*="primary"]:hover {
+  background-color: var(--mango-hover);
+  color: #060C14 !important;
+}
+
+.ported-content button:not(.turn-btn):not(.play-btn):not(.mute-btn):not(.segment):not(.nav-toggle):not(.footer-cookie-btn) {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid var(--daylight-border-strong);
+  background-color: var(--obsidian);
+  color: var(--ink-light);
+  padding: 0.68rem 1.25rem;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0.4rem 0.35rem 0;
+  transition: background-color 160ms var(--ease), opacity 160ms var(--ease);
+}
+
+.ported-content button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ported-content input[type="text"],
+.ported-content input[type="email"],
+.ported-content input[type="tel"],
+.ported-content input[type="password"],
+.ported-content input[type="search"],
+.ported-content select,
+.ported-content textarea {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  padding: 0.72rem 0.95rem;
+  margin: 0.4rem 0 0.85rem;
+  border: 1px solid var(--daylight-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--daylight-surface);
+  color: var(--ink-dark);
+  font-size: var(--text-body);
+}
+
+/* Defect #8: Constrain unconstrained Mango logo SVGs on Booked Solid ebook pages */
+.ported-content svg[viewBox="0 0 200 200"],
+.ported-content svg[viewBox="0 0 64 64"],
+.ported-content svg[role="img"] {
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+}
+
+/* Defect #10: Hide dead SPA residue duplicating #mango-receptionist-widget & overlapping field hints */
+.aimeeHelper,
+.aimeeLauncher,
+.productContextHelpHint {
+  display: none !important;
+}
+
+/* Defect #12: Prevent floating widget overlapping open mobile drawer */
+body.drawer-open #mango-receptionist-widget,
+body.drawer-open [id*="mango-receptionist"],
+body.drawer-open [class*="mango-widget"] {
+  display: none !important;
+}
+
+.mobile-drawer {
+  padding-bottom: 5.5rem;
+}
+
+/* Defect #13: >=32px tap targets for footer MCP links */
+.footer-mcp a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+}
+
+/* Defect #15: Enforce 2-font system strictly across all ported elements (including /careers/) */
+.ported-content *:not(h1):not(h2):not(h3):not(h4):not(code):not(pre) {
+  font-family: var(--font-body);
+}
