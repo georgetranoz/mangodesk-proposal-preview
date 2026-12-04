@@ -1,0 +1,48 @@
+/* Hosted-copy fix: live Mango Desk page CSS, scoped to .live-scope (the ported page content). */
+.live-scope{width:100%;max-width:none;margin:0;padding:0;overflow-wrap:break-word}
+.home-live-parity{padding:0!important}
+.live-scope a{overflow-wrap:anywhere}
+.live-scope>p{padding-inline:1.25rem}
+.live-scope>p:first-child:has(>a:only-child){padding-top:1rem;font-weight:700;font-size:.9rem}
+.live-scope>p:has(a:nth-of-type(5)),.live-scope .trade-legal-note,.live-scope>p[style*="margin-top:1.5rem"]{font-size:.78rem;line-height:1.8;color:#5f6368;padding:1.25rem;border-top:1px solid #e5eaf0;margin-top:0!important}
+.live-scope.pad-page{padding-inline:1.25rem;max-width:46rem;margin-inline:auto}
+.live-scope h1,.live-scope h2,.live-scope h3,.live-scope h4{overflow-wrap:anywhere}
+.ported-shell:has(>.live-scope){background:#fff}
+.live-scope.mrx-scope{--mrx-mango:#c96f00;--mrx-mango-action:#a85b00;--mrx-mango-action-hover:#8f4f00;--mrx-mango-bright:#f59e0b;--mrx-mango-tint:#fdf0db;--mrx-mango-line:#efd3a7;--mrx-stem:#9c5a12;--mrx-ok:#34a853;--mrx-ok-ink:#1e7d3c;--mrx-ok-tint:#e7f4ec;--mrx-danger:#b3402e;--mrx-danger-tint:#fbecea;--mrx-audience-management:#65479b;--mrx-audience-management-tint:#f3eefd;--mrx-audience-management-line:#d8c9f0;--mrx-audience-external:#346988;--mrx-audience-external-tint:#edf6ff;--mrx-audience-external-line:#c8dff3;--mrx-ink:#202124;--mrx-ink-2:#6b6960;--mrx-line:#eceae3;--mrx-paper:#f7f6f1;--mrx-card:#fff;--mrx-hover:#f4f2ec;--mrx-1:4px;--mrx-2:8px;--mrx-3:12px;--mrx-4:16px;--mrx-5:20px;--mrx-6:24px;--mrx-8:32px;--mrx-10:40px;--mrx-r-sm:8px;--mrx-r:10px;--mrx-r-card:12px;--mrx-r-pill:20px;--mrx-t-eyebrow:11px;--mrx-t-label:12px;--mrx-t-body:13px;--mrx-t-title:20px;--mrx-t-kpi:28px;color:var(--mrx-ink);background:var(--mrx-paper);font-family:Figtree,ui-sans-serif,system-ui,sans-serif}
+/* Mango Desk cookie consent dialogue (sits bottom-left; the Aimee helper owns bottom-right) */
+.live-scope .consent{position:fixed;z-index:120;left:24px;bottom:24px;width:min(440px,calc(100vw - 48px));max-width:calc(100vw - 48px - 12rem);background:#fff;color:#0E1A2B;border:1px solid #E5EAF0;border-radius:20px;box-shadow:0 18px 48px rgba(14,26,43,.16);padding:22px 22px 18px;font:15px/1.55 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;animation:consent-in .35s cubic-bezier(.2,.7,.2,1) both}
+.live-scope .consent h2{margin:0 0 6px;font-size:1.05rem;letter-spacing:-.02em;line-height:1.3;font-weight:700}
+.live-scope .consent p{margin:0;color:#4B5A6C}
+.live-scope .consent p a{color:#0E1A2B;text-underline-offset:3px}
+.live-scope .consent-choices{display:grid;gap:10px;margin-top:14px}
+.live-scope .consent-choices[hidden]{display:none}
+.live-scope .consent-row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #E5EAF0;border-radius:14px;cursor:pointer}
+.live-scope .consent-row input{margin-top:4px;width:18px;height:18px;accent-color:#EF7F1A;flex:none}
+.live-scope .consent-row span{display:grid;gap:2px}
+.live-scope .consent-row small{color:#7A8797;font-size:.84rem;line-height:1.4}
+.live-scope .consent-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.live-scope .consent-actions .btn{min-height:42px;padding:.55rem 1rem;font-size:.92rem;flex:1 1 auto}
+@keyframes consent-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Narrow viewports: bottom-left with clearance for the fixed Aimee helper orb (compact ≤620px, labelled 621–760px). */
+@media (max-width:760px){.live-scope .consent{top:auto;bottom:12px;left:12px;right:calc(14px + 58px + 12px);width:auto;max-width:none;max-height:min(45vh,calc(100vh - 96px));overflow:auto;padding:14px 16px 12px;animation-name:consent-in;pointer-events:auto}}
+@media (max-width:760px){.live-scope:has(.signupShell) .consent{top:12px;bottom:auto;left:12px;right:12px;max-height:min(40vh,calc(100vh - 120px))}}
+@media (min-width:621px) and (max-width:760px){.live-scope .consent{right:calc(24px + 162px + 12px)}}
+/* Full-page assistant (a chat composer sits low on the page): the banner is part of the document flow above the page, not a fixed overlay. It scrolls with the page, so nothing can sit under it at any scroll position, and it cannot cover the header, the Aimee orb, the input or the Send button. Marketing pages without a composer keep the fixed bottom-left card above. */
+.live-scope:has(.assistantInputBar){display:flex;flex-direction:column}
+.live-scope:has(.assistantInputBar) .consent{position:relative;top:auto;right:auto;bottom:auto;left:auto;order:-1;flex:none;margin:12px 12px 0;width:auto;max-width:none;max-height:none;overflow:visible}
+@media (min-width:761px){.live-scope:has(.assistantInputBar) .consent{width:min(440px,calc(100% - 48px));margin:24px 0 0 24px;align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){.live-scope .consent{animation:none}}
+.live-scope .cookie-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.live-scope .cookie-link:hover{color:var(--ink,#0E1A2B)}
+/* P2: match the app's buttons and focus ring wherever the banner loads (site pages and the app), and keep it tidy at 390px. */
+.live-scope .consent .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:600;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.live-scope .consent .btn-primary{background:#EF7F1A;color:#1B130A;border-color:#EF7F1A}
+.live-scope .consent .btn-primary:hover{background:#F58B2E}
+.live-scope .consent .btn-ghost{background:#fff;color:#0E1A2B;border-color:#D7DEE6}
+.live-scope .consent .btn-ghost:hover{background:#F7F9FB}
+.live-scope .consent .btn:focus-visible,.live-scope .consent-row input:focus-visible,.live-scope .consent p a:focus-visible{outline:3px solid #C96F00;outline-offset:2px}
+.live-scope .consent:focus{outline:none}
+.live-scope .consent-row:has(input:checked){border-color:#EF7F1A;background:#FFF3E8}
+@media (max-width:480px){.live-scope .consent h2{font-size:1rem}.live-scope .consent-actions{flex-direction:row}.live-scope .consent-actions .btn{flex:1 1 40%;min-height:40px}.live-scope .consent-actions .btn-primary{order:-1}}
+
+.live-scope .consent{position:static;left:auto;bottom:auto;width:auto;max-width:none;margin:1.5rem 0;animation:none}

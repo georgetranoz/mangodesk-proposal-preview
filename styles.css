@@ -300,7 +300,7 @@ a:focus-visible {
 }
 
 /* Futuristic Hero (Full-Bleed Obsidian + Female Plumber Tradie) */
-.hero {
+.hero:not(.live-scope *) {
   position: relative;
   min-height: min(920px, 100svh);
   display: flex;
@@ -354,7 +354,7 @@ a:focus-visible {
   gap: 2.75rem;
 }
 
-.hero-copy {
+.hero-copy:not(.live-scope *) {
   max-width: 720px;
 }
 
@@ -381,7 +381,7 @@ a:focus-visible {
 }
 
 /* Futuristic Frosted-Glass Live Audio Call Dock */
-.call-dock {
+.call-dock:not(.live-scope *) {
   background: rgba(8, 17, 29, 0.78);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -639,7 +639,7 @@ h3 {
   padding: 6rem 0;
 }
 
-.week-grid {
+.week-grid:not(.live-scope *) {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
   gap: 4rem;
@@ -1101,14 +1101,14 @@ h3 {
   border-bottom: 1px solid var(--daylight-border-strong);
 }
 
-.plan {
+.plan:not(.live-scope *) {
   padding: 2.25rem 1.75rem;
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--daylight-border);
 }
 
-.plan:last-child {
+.plan:last-child:not(.live-scope *) {
   border-right: 0;
 }
 
@@ -1544,11 +1544,11 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .plan {
+  .plan:not(.live-scope *) {
     border-bottom: 1px solid var(--daylight-border);
   }
 
-  .plan:nth-child(2n) {
+  .plan:nth-child(2n):not(.live-scope *) {
     border-right: 0;
   }
 
@@ -1569,7 +1569,7 @@ h3 {
     align-items: center;
   }
 
-  .week-grid,
+  .week-grid:not(.live-scope *),
   .stage-panel,
   .night-calls-grid,
   .subpage-grid,
@@ -1593,7 +1593,7 @@ h3 {
     width: calc(100% - 2rem);
   }
 
-  .hero {
+  .hero:not(.live-scope *) {
     min-height: 0;
     padding: 5.75rem 0 2.5rem;
   }
@@ -1608,7 +1608,7 @@ h3 {
     line-height: 0.98;
   }
 
-  .call-dock {
+  .call-dock:not(.live-scope *) {
     padding: 1rem;
   }
 
@@ -1663,7 +1663,7 @@ h3 {
     text-align: center;
   }
 
-  .plan {
+  .plan:not(.live-scope *) {
     padding: 1.75rem 1.25rem;
     border-right: 0;
   }
@@ -1941,14 +1941,14 @@ h3 {
 }
 
 /* Responsive table scroll wrapper and strict mobile 390px footer wrapping */
-.table-scroll {
+.table-scroll:not(.live-scope *) {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.table-scroll > table {
+.table-scroll > table:not(.live-scope *) {
   display: table;
   width: 100%;
 }
@@ -1991,3 +1991,7 @@ h3 {
     overflow-wrap: anywhere;
   }
 }
+
+/* Hosted-copy fix: pages without the dark home hero showed a transparent header (white text on a light page).
+   Give them the same solid dark bar the header gets once scrolled. */
+body:not(:has(#main>.hero)) .site-header{background-color:rgba(6,12,20,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom-color:var(--obsidian-border)}
