@@ -3372,11 +3372,13 @@ ol.steps {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.win-b .thumbs svg {
+.win-b .thumbs svg,
+.win-b .thumbs img {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   max-height: none !important;
+  object-fit: cover;
   display: block;
 }
 
