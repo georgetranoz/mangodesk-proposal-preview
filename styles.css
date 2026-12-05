@@ -4553,3 +4553,35 @@ svg.big-mango {
   body:has(.aimee-web-helper) { padding-bottom: max(88px, calc(env(safe-area-inset-bottom, 0px) + 74px)); }
 }
 body.drawer-open .aimee-web-helper { display: none !important; }
+
+/* Keep mobile header (Mango Desk + Sign in + Start Free 60-Day Trial + Menu) comfortably inside 390px */
+@media (max-width: 460px) {
+  .header-inner {
+    width: calc(100% - 1.25rem) !important;
+    gap: 0.4rem !important;
+  }
+  .brand-name {
+    font-size: 0.95rem !important;
+  }
+  .brand-logo {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .header-actions {
+    gap: 0.35rem !important;
+  }
+  .header-actions .header-signin {
+    font-size: 0.78rem !important;
+  }
+  .header-actions .btn-header {
+    font-size: 0.75rem !important;
+    padding: 0.48rem 0.68rem !important;
+    min-height: 36px !important;
+    white-space: nowrap;
+  }
+  .nav-toggle {
+    font-size: 0.76rem !important;
+    padding: 0.44rem 0.65rem !important;
+    min-height: 36px !important;
+  }
+}
